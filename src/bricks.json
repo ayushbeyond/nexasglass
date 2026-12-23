@@ -1,0 +1,282 @@
+[
+[
+"super-clear",
+"Super Clear Brick",
+"solid",
+2.26,
+"clear",
+"smooth"
+],
+[
+"aqua-green",
+"Aqua Green Brick",
+"solid",
+2.36,
+"clear",
+"smooth"
+],
+[
+"clear-rock",
+"Clear Rock Brick",
+"solid",
+2.41,
+"clear",
+"rock"
+],
+[
+"cloud-white",
+"Cloud White Brick",
+"solid",
+2.57,
+"white",
+"cloud"
+],
+[
+"cloud-black",
+"Cloud Black Brick",
+"solid",
+2.57,
+"black",
+"cloud"
+],
+[
+"midnight-black",
+"Midnight Black Brick",
+"solid",
+2.36,
+"black",
+"smooth"
+],
+[
+"rock-blue",
+"Rock Blue Brick",
+"solid",
+2.41,
+"blue",
+"rock"
+],
+[
+"cloud-blue",
+"Cloud Blue Brick",
+"solid",
+2.57,
+"blue",
+"cloud"
+],
+[
+"cloud-dark-blue",
+"Cloud Dark Blue Brick",
+"solid",
+2.57,
+"blue",
+"cloud"
+],
+[
+"tropical-green",
+"Tropical Green Brick",
+"solid",
+2.36,
+"green",
+"smooth"
+],
+[
+"clear-yellow",
+"Clear Yellow Brick",
+"solid",
+2.36,
+"yellow",
+"smooth"
+],
+[
+"rock-yellow",
+"Rock Yellow Brick",
+"solid",
+2.41,
+"yellow",
+"rock"
+],
+[
+"cloud-yellow",
+"Cloud Yellow Brick",
+"solid",
+2.57,
+"yellow",
+"cloud"
+],
+[
+"clear-orange",
+"Clear Orange Brick",
+"solid",
+2.36,
+"orange",
+"smooth"
+],
+[
+"rock-orange",
+"Rock Orange Brick",
+"solid",
+2.41,
+"orange",
+"rock"
+],
+[
+"cloud-orange",
+"Cloud Orange Brick",
+"solid",
+2.57,
+"orange",
+"cloud"
+],
+[
+"clear-red",
+"Clear Red Brick",
+"solid",
+2.36,
+"red",
+"smooth"
+],
+[
+"rock-red",
+"Rock Red Brick",
+"solid",
+2.41,
+"red",
+"rock"
+],
+[
+"coral-tree",
+"Coral Tree Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"line-block",
+"Line Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"bubble-block",
+"Bubble Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"crystal-broadline",
+"Crystal Broadline Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"simple-seaview",
+"Simple Seaview Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"seaview-block",
+"Seaview Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"city-view",
+"City View Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"checkers-block",
+"Checkers Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"ice-rock-block",
+"Ice Rock Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"lattice-block",
+"Lattice Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"crystal-mist",
+"Crystal Mist Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"petra-block",
+"Petra Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"clarity-block",
+"Clarity Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"bricks-block",
+"Bricks Block",
+"hollow",
+2,
+"clear",
+"pattern"
+],
+[
+"super-clear-half",
+"Super Clear Half",
+"half",
+1.21,
+"clear",
+"smooth"
+],
+[
+"clear-rock-half",
+"Clear Rock Half",
+"half",
+1.23,
+"clear",
+"rock"
+],
+[
+"ice-block",
+"Ice Block",
+"special",
+1.48,
+"yellow",
+"pattern"
+]
+]

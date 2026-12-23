@@ -1,8 +1,17 @@
 # Nexas Glass
 
-Static site, no build step.
+Static site: Studio (`/`), Corporate (`/corporate/`), 13 product pages and 3 guides. Works from any domain or subfolder.
 
-- `/` – main site (glass bricks and specialty glass)
-- `/corporate/` – corporate site (builders, contractors, architects, trade)
+## Change something
 
-Image paths are relative, so it runs from any domain or subfolder. The corporate page shares `assets/` (bricks, samples) with the main site.
+1. Edit `src/config.json` (WhatsApp, email, address, social links, domain, analytics) or the copy in `src/content.py`. Page layouts are in `src/build.py`.
+2. Run `python3 src/build.py` (needs Python 3 and Pillow).
+3. Commit and push.
+
+- `whatsapp`: country code and number, e.g. `919876543210`. Until it is set, WhatsApp opens with the message and asks who to send it to.
+- `base`: the live address. Update it when the domain changes, so canonical links, the sitemap and share images are right.
+- Photos: put masters in `src/img/`, then run `python3 src/images.py name` to make the AVIF and WebP sizes.
+
+Do not edit the generated `.html` files by hand; the next build replaces them.
+
+Fonts: Forum and Jost (SIL Open Font License). Smooth scroll: Lenis (MIT).
