@@ -1,6 +1,6 @@
 # Nexas Glass
 
-Static site: Studio (`/`), Corporate (`/corporate/`), 13 product pages and 3 guides. Works from any domain or subfolder.
+Static site: the main site (`/`, dark, for interiors), Corporate (`/corporate/`, blue and white, for projects), 13 product pages and 3 guides. The two looks are the `.studio` and `.corp` themes at the end of `assets/css/site.css`. Works from any domain or subfolder.
 
 ## Change something
 
@@ -14,4 +14,4 @@ Static site: Studio (`/`), Corporate (`/corporate/`), 13 product pages and 3 gui
 
 Do not edit the generated `.html` files by hand; the next build replaces them.
 
-Fonts: Forum and Jost (SIL Open Font License). Smooth scroll: Lenis (MIT).
+Fonts: Forum, Jost and Hanken Grotesk (SIL Open Font License). Smooth scroll: Lenis (MIT).

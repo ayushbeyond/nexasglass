@@ -22,8 +22,8 @@ $$('a',mn).forEach(a=>a.addEventListener('click',()=>{if(!mn.hidden)menu(false)}
 addEventListener('keydown',e=>{if(mn.hidden)return;if(e.key==='Escape')menu(false);
   if(e.key==='Tab'){const f=$$('a,button',mn),a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
 
-/* enquiry basket, kept between Studio, Corporate and product pages */
-const K='nexas-enquiry';let B={products:[],bricks:[],notes:[]};
+/* enquiry basket, kept across pages; Studio and Corporate each have their own */
+const K='nexas-enquiry-'+NX.kind;let B={products:[],bricks:[],notes:[]};
 try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.products&&s.bricks&&s.notes)B=s}catch(e){}
 B.bricks=B.bricks.filter(x=>NX.bricks[x]);
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch(e){}draw()};

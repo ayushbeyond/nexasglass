@@ -17,23 +17,24 @@ def pic(R,n,alt,sizes,eager=False,st=''):
     return f'<picture><source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}"><img src="{R}assets/img/{n}-{m["ws"][min(1,len(m["ws"])-1)]}.webp" srcset="{ss("webp")}" sizes="{sizes}" width="{m["w"]}" height="{m["h"]}" alt="{E(alt)}"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+' decoding="async"'+(f' style="{st}"' if st else '')+'></picture>'
 def brick(R,i,alt='',lazy=True,ex=''):
     w,h=BS[i];return f'<img src="{R}assets/bricks/{i}.webp" width="{w}" height="{h}" alt="{E(alt)}"{" loading=lazy" if lazy else ""} decoding="async"{ex}>'
-LOGO=open(S+'/logo.svg').read();inner=re.search(r'<svg[^>]*>(.*)</svg>',LOGO,re.S).group(1).replace('class="xb"','fill="url(#nxg)"')
+LOGO=open(S+'/logo.svg').read();inner=re.search(r'<svg[^>]*>(.*)</svg>',LOGO,re.S).group(1).replace('class="xb"','fill="@X@"')
 inner=re.sub(r'\d+\.\d+',lambda m:('%.1f'%float(m.group())).rstrip('0').rstrip('.'),inner)
 SPR=f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="nxg" gradientUnits="userSpaceOnUse" x1="210" y1="100" x2="300" y2="0"><stop offset="0" stop-color="#F0B27A"/><stop offset=".32" stop-color="#E58FAE"/><stop offset=".56" stop-color="#A99CEB"/><stop offset=".8" stop-color="#84C8E6"/><stop offset="1" stop-color="#8FC4B4"/></linearGradient></defs><symbol id="lg" viewBox="0 0 524 100">{inner}</symbol></svg>'
 logo='<svg viewBox="0 0 524 100" aria-hidden="true"><use href="#lg"/></svg>'
 ARW='<svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="%s"/></svg>'
 AL,AR=ARW%'M17 7H1M7 1 1 7l6 6',ARW%'M1 7h16M11 1l6 6-6 6'
 def dg(k):
-    a,b,l='#CFE4DB','#1F5A4D','#8FC4B4';T='font-family="Jost,sans-serif" font-size="11" fill="#10201C"'
+    a,b,l='#C9DEFA','#1558C4','#7FB0F5';T='font-family="Hanken,sans-serif" font-size="11" fill="#0B1C38"'
     body={'toughened':f'<rect x="146" y="30" width="28" height="180" fill="{a}" stroke="{b}"/><path d="M151 30v180M169 30v180" stroke="{b}" stroke-dasharray="3 4"/><g {T}><text x="196" y="80">Surface in compression</text><text x="196" y="150">Core in tension</text></g><path d="M190 76h-18M190 146h-30" stroke="{b}"/>','laminated':f'<rect x="128" y="30" width="24" height="180" fill="{a}" stroke="{b}"/><rect x="153" y="30" width="8" height="180" fill="{l}"/><rect x="162" y="30" width="24" height="180" fill="{a}" stroke="{b}"/><g {T}><text x="208" y="70">Glass</text><text x="208" y="124">Interlayer</text><text x="208" y="178">Glass</text></g><path d="M202 66h-18M202 120h-44M202 174h-62" stroke="{b}"/>','dgu':f'<rect x="112" y="30" width="18" height="180" fill="{a}" stroke="{b}"/><rect x="186" y="30" width="18" height="180" fill="{a}" stroke="{b}"/><path d="M130 30h56v14h-56zM130 196h56v14h-56z" fill="{b}"/><g {T}><text x="158" y="124" text-anchor="middle">Air or gas</text><text x="224" y="42">Spacer and seal</text><text x="224" y="124">Inner pane</text><text x="34" y="124">Outer pane</text></g><path d="M218 38h-34M218 120h-14M96 120h16" stroke="{b}"/>'}[k]
-    return f'<svg class="dg" viewBox="0 0 320 240" role="img" aria-label="Cross-section of {k.upper() if k=="dgu" else k} glass"><rect width="320" height="240" fill="#DFE9E4"/>{body}</svg>'
+    return f'<svg class="dg" viewBox="0 0 320 240" role="img" aria-label="Cross-section of {k.upper() if k=="dgu" else k} glass"><rect width="320" height="240" fill="#EDF3FC"/>{body}</svg>'
 
-NAV={'studio':[('#bricks','Bricks'),('#finishes','Specialised glass'),('#builder','Wall builder'),('#process','How it works'),('#guides','Guides')],'corp':[('#products','Products'),('#applications','Applications'),('#process','How we work'),('#estimate','Estimate'),('#guides','Guides')]}
+NAV={'studio':[('#finishes','Collection'),('#bricks','Glass bricks'),('#rooms','Rooms'),('#builder','Wall builder'),('#process','Process')],'corp':[('#products','Products'),('#applications','Applications'),('#process','How we work'),('#estimate','Estimate'),('#guides','Guides')]}
+def spr(k):return SPR.replace('@X@','url(#nxg)' if k=='studio' else '#2F7BEE')
 def page(path,title,desc,body,R,kind='studio',home=False,over=False,ld=(),og='og-studio',scripts='',index=True,bodyR=None):
     url=C['base']+path;hb='' if home else (R+'corporate/' if kind=='corp' else R)
     nav=''.join(f'<a href="{hb}{h}">{t}</a>' for h,t in NAV[kind])
-    cur=lambda k:' aria-current="page"' if k==kind and home else (' aria-current="true"' if k==kind else '')
-    sw=f'<div class="sw2"><a href="{R or "./"}"{cur("studio")}>Studio</a><a href="{R}corporate/"{cur("corp")}>Corporate</a></div>'
+    tag='<span class="tagc">Corporate</span>' if kind=='corp' else ''
+    cross=f'<a href="{R}corporate/">For builders and contractors</a>' if kind=='studio' else f'<a href="{R or "./"}">Nexas Glass for interiors</a>'
     org={'@type':'Organization','@id':C['base']+'#org','name':'Nexas Glass','url':C['base'],'logo':C['base']+'assets/icon-512.png','description':'Supplier of glass bricks, specialised glass and processed glass for interiors and buildings in India.','areaServed':'IN'}
     if C['email']:org['email']=C['email']
     if C['whatsapp']:org['contactPoint']={'@type':'ContactPoint','contactType':'sales','telephone':'+'+C['whatsapp'],'areaServed':'IN'}
@@ -41,11 +42,14 @@ def page(path,title,desc,body,R,kind='studio',home=False,over=False,ld=(),og='og
     sa=[x for x in(C['instagram'],C['linkedin']) if x]
     if sa:org['sameAs']=sa
     J=json.dumps({'@context':'https://schema.org','@graph':[org]+list(ld)},ensure_ascii=False).replace('</','<\\/')
-    nx=json.dumps({'R':R,'wa':C['whatsapp'],'bricks':{b[0]:[b[1],SZ[b[2]][1],b[3],b[2]] for b in BR},'fin':FIN},ensure_ascii=False,separators=(',',':'))
+    nx=json.dumps({'R':R,'kind':kind,'wa':C['whatsapp'],'bricks':{b[0]:[b[1],SZ[b[2]][1],b[3],b[2]] for b in BR},'fin':FIN},ensure_ascii=False,separators=(',',':'))
     ga=f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["google_tag"]}"></script><script>window.dataLayer=[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{C["google_tag"]}")</script>' if C['google_tag'] else ''
     HI='Hi Nexas Glass, I would like to discuss a glass requirement.'
+    hm=(R+'corporate/' if kind=='corp' else R) if not home else './'
     con=(f'<a href="#" data-wa="{HI}">WhatsApp</a>'+(f'<a href="mailto:{E(C["email"])}">{E(C["email"])}</a>' if C['email'] else '')+(f'<a href="{E(C["instagram"])}" rel="noopener">Instagram</a>' if C['instagram'] else '')+(f'<a href="{E(C["linkedin"])}" rel="noopener">LinkedIn</a>' if C['linkedin'] else '')+(f'<p class="sm" style="padding-top:8px">{E(C["address"])}</p>' if C['address'] else ''))
     pl=lambda g:''.join(f'<a href="{R}products/{p["s"]}/">{p["n"]}</a>' for p in P if p['g']==g)
+    gd=''.join(f'<a href="{R}guides/{g["s"]}/">{g["t"]}</a>' for g in G)
+    fcols=(f'<div><h2>Collection</h2>{pl("studio")}</div><div><h2>Plan</h2><a href="{hb}#builder">Wall builder</a><a href="{hb}#estimate">Panel estimator</a><a href="{hb}#rooms">Rooms</a><a href="{hb}#process">Process</a></div><div><h2>Projects</h2>{cross}</div>' if kind=='studio' else f'<div><h2>Products</h2>{pl("corp")}</div><div><h2>Guides</h2>{gd}</div><div><h2>Company</h2><a href="{hb}#process">How we work</a><a href="{hb}#estimate">Estimate</a>{cross}</div>')
     H=f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -58,21 +62,21 @@ def page(path,title,desc,body,R,kind='studio',home=False,over=False,ld=(),og='og
 <meta property="og:type" content="website"><meta property="og:site_name" content="Nexas Glass"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{E(title.replace(" | Nexas Glass",""))}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{C["base"]}assets/img/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{"#0C1A17" if over else "#F2F6F4"}">
+<meta name="theme-color" content="{"#0D0A08" if kind=="studio" else "#FFFFFF"}">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{R}assets/icon-180.png"><link rel="manifest" href="{R}site.webmanifest">
-<link rel="preload" href="{R}assets/fonts/forum.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{R}assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+{"".join(f'<link rel="preload" href="{R}assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in(("forum","jost") if kind=="studio" else ("hanken",)))}
 <link rel="stylesheet" href="{R}assets/css/site.css?v={h8("assets/css/site.css")}">
 <script type="application/ld+json">{J}</script>{ga}
 </head>
-<body{' class="over"' if over else ''}>
-{SPR}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="w"><a class="logo" href="{R or "./"}" aria-label="Nexas Glass home">{logo}</a>{sw}<nav aria-label="Main">{nav}</nav><a class="b" href="#enquire">Enquire<span class="cnt" hidden></span></a><button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></div></header>
-<div class="mn" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent hidden><div class="mt"><span class="logo">{logo}</span><button type="button">Close</button></div>{sw}<div class="big">{nav}<a href="#enquire">Enquire</a></div><div class="row"><a class="b" href="#" data-wa="{HI}">Chat on WhatsApp</a></div></div>
+<body class="{"studio dk" if kind=="studio" else "corp"}{" over" if over else ""}">
+{spr(kind)}<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="w"><a class="logo" href="{hm}" aria-label="Nexas Glass {"Corporate " if kind=="corp" else ""}home">{logo}{tag}</a><nav aria-label="Main">{nav}</nav><a class="b" href="#enquire">Enquire<span class="cnt" hidden></span></a><button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></div></header>
+<div class="mn" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent hidden><div class="mt"><span class="logo">{logo}{tag}</span><button type="button">Close</button></div><div class="big">{nav}<a href="#enquire">Enquire</a></div><div class="row"><a class="b" href="#" data-wa="{HI}">Chat on WhatsApp</a></div></div>
 <main id="main">
 {body}
 </main>
 <footer class="ft"><div class="w"><div class="lg">{logo}</div>
-<div class="fc"><div><h2>Studio</h2>{pl("studio")}<a href="{R}#builder">Wall builder</a></div><div><h2>Corporate</h2>{pl("corp")}</div><div><h2>Guides</h2>{"".join(f'<a href="{R}guides/{g["s"]}/">{g["t"]}</a>' for g in G)}</div><div><h2>Contact</h2>{con}<a href="#enquire">Enquiry form</a></div></div>
+<div class="fc">{fcols}<div><h2>Contact</h2>{con}<a href="#enquire">Enquiry form</a></div></div>
 <div class="fl"><span>© {datetime.date.today().year} Nexas Glass</span><span>Interiors shown are design visualisations and representative photography.</span></div></div></footer>
 <div class="bar"><a href="#" data-wa="{HI}">WhatsApp</a><a href="#enquire">Enquire<span class="cnt" hidden></span></a></div>
 <div class="toast" id="toast" role="status"></div>
@@ -96,7 +100,7 @@ def est(R):
 def faq(L):return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in L)+'</div>'
 def guides(R,skip=None):return '<div class="gl">'+''.join(f'<a href="{R}guides/{g["s"]}/"><div><h3 class="h3">{g["t"]}</h3><p class="sm" style="margin-top:8px">{g["i"]}</p></div><span class="sm">Read</span></a>' for g in G if g['s']!=skip)+'</div>'
 def enquiry(kind,h='Tell us about the project'):
-    ch=''.join(f'<button type="button" aria-pressed="false" data-add="{p["n"]}">{p["n"]}</button>' for p in sorted(P,key=lambda p:(p['g']=='corp')!=(kind=='corp')))
+    ch=''.join(f'<button type="button" aria-pressed="false" data-add="{p["n"]}">{p["n"]}</button>' for p in [x for x in P if x['g']==kind]+[{'n':'Partition or shower glass'}]*(kind=='studio')+[{'n':'Not sure yet'}])
     R0=['Architect','Interior designer','Hospitality team','Homeowner','Builder or developer','Contractor or facade firm','Fabricator or dealer','Other']
     if kind=='corp':R0=R0[4:7]+R0[:4]+['Other']
     cat={'studio':[('Ask for the glass brick catalogue','Hi Nexas Glass, please share your glass brick and decorative glass catalogue.')],'corp':[('Ask for the project glass catalogue','Hi Nexas Glass, please share your project glass catalogue (toughened, laminated, DGU, railings, partitions, facade).'),('Ask for trade sizes and prices','Hi Nexas Glass, please share your standard sizes and trade price list.')]}[kind]
@@ -122,17 +126,17 @@ site={'@type':'WebSite','@id':C['base']+'#site','name':'Nexas Glass','url':C['ba
 R=''
 hero_pre='<section class="hero" aria-labelledby="h1">'+pic(R,'hero','Fluted, dichroic, amber and mirrored glass panels standing in warm sunlight','100vw',True)
 card=lambda p,sz:f'<a href="products/{p["s"]}/"><div class="im">{pic(R,p["img"],p["alt"],sz)}</div><h3 class="h3">{p["n"]}</h3><p class="sm">{p["i"]}</p></a>'
-apps=[('goldswirl-wide','Backlit decorative glass wall in a private lounge','Lounges and boardrooms','Decorative glass'),('retail','Iridescent glass wall behind a retail counter','Retail','Dichroic glass'),('blockliving','Glass block partition between a living and dining room','Homes','Hollow blocks'),('blockcorridor','Curved glass block wall along a residential corridor','Corridors','Hollow blocks'),('stained','Printed glass panels casting patterns on a timber floor','Public spaces','Printed glass')]
-body=f'''{hero_pre}<div class="w"><h1 class="h1" id="h1">See what glass can do</h1><div class="ft2"><p class="lead">Glass bricks, fluted, dichroic and decorative glass for interiors, with processed glass for whole buildings. Supplied across India.</p><div class="row"><a class="b" href="#bricks">Explore the bricks</a><a class="b ln" href="#enquire">Enquire</a></div></div></div></section>
+rooms=[('blockcorridor','Curved glass block wall along a residential corridor','Homes','A hollow-block curve carries daylight deep into the plan and keeps the hallway private.','glass-bricks','Glass bricks'),('retail','Iridescent glass wall behind a retail counter','Retail','Dichroic panels change with every step a customer takes towards the counter.','dichroic-glass','Dichroic glass'),('goldswirl-wide','Backlit decorative glass wall in a private lounge','Lounges','Backlit pattern does the work of artwork, wallpaper and lighting in a single wall.','decorative-glass','Decorative glass'),('stained','Printed glass panels casting patterns on a timber floor','Public spaces','Printed and coloured panels throw their design across the floor as the sun moves.','decorative-glass','Custom glass')]
+scene=lambda a,b,c,d,e,f:f'<article class="sc"><div class="tx"><h3 class="h2">{c}</h3><p class="lead">{d}</p><a class="lk" href="products/{e}/">{f}</a></div><div class="im">{pic(R,a,b,"(max-width:800px) 86vw, 62vw")}</div></article>'
+body=f'''{hero_pre}<div class="w"><h1 class="h1" id="h1">See what glass can do</h1><div class="ft2"><p class="lead">Glass bricks, fluted, dichroic and decorative glass for homes, hotels, shops and offices. Supplied across India.</p><div class="row"><a class="b" href="#bricks">Explore the bricks</a><a class="b ln" href="#enquire">Enquire</a></div></div></div></section>
 
 <section class="dk" aria-labelledby="lth" id="look"><div class="lt-stage" id="lt">{pic(R,'lobby','Hotel lobby with a curved stone desk, seen through a movable pane of glass','100vw')}</div><div class="w" style="padding-bottom:clamp(72px,9vw,150px)"><div class="lt-ctl"><div><h2 class="vh" id="lth">Look through each glass finish</h2><div class="fin" role="group" aria-label="Glass finish">{''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{f[0]}</button>' for i,f in enumerate(FIN))}</div></div><div><label for="ltR">Drag the pane across the room</label><input type="range" id="ltR" min="0" max="100" value="62"><p class="lead" id="ltT" aria-live="polite" style="margin:12px 0 8px;min-height:4.5em">{FIN[0][1]}</p><a class="lk" id="ltA" href="products/{FIN[0][2]}/">About {FIN[0][3]}</a></div></div></div></section>
 
-<section class="s" aria-label="About Nexas Glass"><div class="w"><p class="say">Nexas Glass helps architects, designers and builders choose glass, source it and have it made, from a single feature wall to a full building.</p>
-<div class="doors"><a class="door" href="#finishes"><div class="im">{pic(R,'retail','Iridescent glass wall in a retail interior','(max-width:800px) 92vw, 54vw')}</div><h3 class="h3">Studio, for interiors</h3><p class="sm">Bricks, texture, colour and one-off pieces.</p></a><a class="door" href="corporate/"><div class="im">{pic(R,'curtainwall','Curved glass curtain wall against a pale sky','(max-width:800px) 92vw, 40vw')}</div><h3 class="h3">Corporate, for buildings</h3><p class="sm">Toughened, laminated, DGU, railings and facades.</p></a></div></div></section>
+<section class="s" aria-label="About Nexas Glass"><div class="w"><p class="say">Glass holds light the way stone holds weight. Nexas helps architects, designers and homeowners choose it, source it and have it made.</p></div></section>
 
-<section class="s fr" id="finishes" aria-labelledby="fih"><div class="w"><div class="top"><h2 class="h2" id="fih">Specialised glass</h2>{rnav('r1','glass')}</div></div><div class="rail" id="r1">{''.join(card(p,'(max-width:700px) 78vw, 27vw') for p in P if p['g']=='studio')}</div></section>
+<section class="s fr" id="finishes" aria-labelledby="fih"><div class="w"><div class="top"><h2 class="h2" id="fih">The collection</h2>{rnav('r1','glass')}</div></div><div class="rail" id="r1">{''.join(card(p,'(max-width:700px) 78vw, 27vw') for p in P if p['g']=='studio')}</div></section>
 
-<section class="s" aria-labelledby="aph"><div class="w"><div class="top"><h2 class="h2" id="aph">Where it changes a room</h2><p class="lead">Five settings, and the glass behind each one.</p></div><div class="apps">{''.join(f'<figure><div class="im">{pic(R,a,b,"(max-width:700px) 78vw, "+("56vw" if k==0 else "40vw" if k==1 else "31vw"))}</div><figcaption><b>{c}</b><span>{d}</span></figcaption></figure>' for k,(a,b,c,d) in enumerate(apps))}</div></div></section>
+<section id="rooms" aria-labelledby="aph"><div class="w s" style="padding-bottom:clamp(36px,5vw,84px)"><h2 class="h2" id="aph">Where it changes a room</h2></div><div class="scn">{''.join(scene(*x) for x in rooms)}</div></section>
 
 <section class="dk" id="bricks" aria-labelledby="brh"><div class="w s" style="padding-bottom:clamp(40px,5vw,80px)"><div class="top"><h2 class="h2" id="brh">Thirty-five glass bricks</h2><p class="lead">Move across the wall to light them. The full range, with sizes and weights, is just below.</p></div><div class="lb" id="lb"><div class="glow"></div><div class="lw">{''.join(brick(R,i,'',True,f' data-id="{i}" draggable="false"') for i in ["super-clear","rock-blue","cloud-dark-blue","aqua-green","tropical-green","clear-yellow","rock-yellow","cloud-white","clear-orange","rock-orange","cloud-orange","clear-red","rock-red","midnight-black","cloud-black","clear-rock","cloud-blue","cloud-yellow"])}</div></div><div class="rd"><span id="lbN"><b>Rock Blue Brick</b>, 200 × 100 × 50 mm, 2.41 kg</span><span>Move to light the wall</span></div></div></section>
 <section class="s" aria-label="Brick library" style="padding-top:clamp(56px,6vw,96px)"><div class="w">{library(R)}</div></section>
@@ -148,9 +152,12 @@ body=f'''{hero_pre}<div class="w"><h1 class="h1" id="h1">See what glass can do</
 
 <section class="s" id="process" aria-labelledby="prh"><div class="w"><div class="top"><h2 class="h2" id="prh">From a picture to a finished wall</h2></div><ol class="st"><li><h3>Share the brief</h3><p class="sm">Drawings, a reference image or a description, with the city and timeline.</p></li><li><h3>Choose and sample</h3><p class="sm">We shortlist suitable glass and send samples or detailed photos where available.</p></li><li><h3>Check and quote</h3><p class="sm">Sizes, quantities and logistics are checked before you get a clear quote.</p></li><li><h3>Make</h3><p class="sm">Cutting, toughening, laminating or sourcing, coordinated to your schedule.</p></li><li><h3>Deliver</h3><p class="sm">Packed for transit and sent to site, with one contact throughout.</p></li></ol></div></section>
 
-<section class="s fr" id="guides" aria-labelledby="gdh"><div class="w two"><div><h2 class="h2" id="gdh" style="margin-bottom:40px">Guides</h2>{guides(R)}</div><div><h2 class="h2" style="margin-bottom:40px">Questions</h2>{faq(FS)}</div></div></section>
-{enquiry('studio')}'''
-page('','Glass bricks, fluted, dichroic and decorative glass | Nexas Glass','Glass bricks in 35 designs, fluted, dichroic, one-way and decorative glass for interiors, plus processed glass for buildings. Supplied across India.',body,R,home=True,over=True,ld=[site,ldfaq(FS)],scripts=studio_js(R))
+<section class="s fr" aria-labelledby="cmh"><div class="w cm"><div class="im">{pic(R,'amberrooms','Sequence of textured glass partitions glowing amber','(max-width:800px) 92vw, 50vw',st='object-position:50% 40%')}</div><div class="eql"><h2 class="h2" id="cmh">Bring a picture. We will find the glass.</h2><p class="lead">A hotel you stayed in, a page from a magazine, a sketch on a napkin. Send it with a rough size and we will tell you which glass comes closest and what is feasible.</p><a class="b" href="#" data-wa="Hi Nexas Glass, I have a reference image I would like you to look at.">Send a picture</a></div></div></section>
+
+<section class="s" id="questions" aria-labelledby="qh"><div class="w two"><h2 class="h2" id="qh">Questions</h2>{faq(FS)}</div></section>
+<div class="xl"><div class="w"><p class="lead">Buying glass for a building or a site?</p><a class="lk" href="corporate/">Go to Nexas Corporate</a></div></div>
+{enquiry('studio','Tell us what you are imagining')}'''
+page('','Glass bricks, fluted, dichroic and decorative glass | Nexas Glass','Glass bricks in 35 designs, fluted, dichroic, one-way and decorative glass for homes, hotels, shops and offices. Design a wall online. Supplied across India.',body,R,home=True,over=True,ld=[site,ldfaq(FS)],scripts=studio_js(R))
 
 # ---------------- Corporate
 R='../'
@@ -171,7 +178,7 @@ body=f'''<section class="ch1" aria-labelledby="h1"><div class="w"><h1 class="h1"
 
 <section class="s lt2" id="estimate" aria-labelledby="esh"><div class="w"><div class="top"><h2 class="h2" id="esh">Area and weight, worked out</h2><p class="lead">Enter your panel sizes for handling and transport planning, then send them for a price.</p></div>{est(R)}</div></section>
 
-<section class="s dk" aria-labelledby="sth"><div class="w two" style="align-items:center"><div class="eql"><h2 class="h2" id="sth">For the wall everyone photographs</h2><p class="lead">Lobbies, sales galleries and clubhouses often need one memorable piece. The Studio range has 35 glass bricks, plus dichroic, fluted and decorative glass.</p><div><a class="b" href="{R}">Visit Studio</a></div></div><div class="bs">{''.join(brick(R,i,next(b[1] for b in BR if b[0]==i)) for i in ["super-clear","cloud-blue","clear-yellow","rock-red","tropical-green","clear-orange","cloud-white","rock-blue","midnight-black","cloud-orange"])}</div></div></section>
+<section class="s dk" aria-labelledby="sth"><div class="w two" style="align-items:center"><div class="eql"><h2 class="h2" id="sth">For the wall everyone photographs</h2><p class="lead">Lobbies, sales galleries and clubhouses often need one memorable piece. The interiors range has 35 glass bricks, plus dichroic, fluted and decorative glass.</p><div><a class="b" href="{R}">See the interiors range</a></div></div><div class="bs">{''.join(brick(R,i,next(b[1] for b in BR if b[0]==i)) for i in ["super-clear","cloud-blue","clear-yellow","rock-red","tropical-green","clear-orange","cloud-white","rock-blue","midnight-black","cloud-orange"])}</div></div></section>
 
 <section class="s fr" id="guides" aria-labelledby="gdh"><div class="w two"><div><h2 class="h2" id="gdh" style="margin-bottom:40px">Guides</h2>{guides(R)}</div><div><h2 class="h2" style="margin-bottom:40px">Questions</h2>{faq(FC)}</div></div></section>
 {enquiry('corp','Send us your requirement')}'''
@@ -208,11 +215,11 @@ for g in G:
 
 # ---------------- 404, sitemap, robots, manifest
 root=re.sub(r'^https?://[^/]+','',C['base'])
-page('404.html','Page not found | Nexas Glass','This page does not exist.',f'<section class="ph1 s"><div class="w"><h1 class="h1">This page isn’t here</h1><p class="lead" style="margin:28px 0">The link may be old. Start again from Studio for interiors, or Corporate for buildings.</p><div class="row"><a class="b" href="{root}">Studio</a><a class="b ln" href="{root}corporate/">Corporate</a></div></div></section>'+enquiry('studio'),root,index=False)
+page('404.html','Page not found | Nexas Glass','This page does not exist.',f'<section class="ph1 s"><div class="w"><h1 class="h1">This page isn’t here</h1><p class="lead" style="margin:28px 0">The link may be old. Start again from glass for interiors, or glass for buildings.</p><div class="row"><a class="b" href="{root}">Interiors</a><a class="b ln" href="{root}corporate/">Buildings</a></div></div></section>'+enquiry('studio'),root,index=False)
 today=datetime.date.today().isoformat()
 U=['','corporate/']+[f'products/{p["s"]}/' for p in P]+[f'guides/{g["s"]}/' for g in G]
 open(O+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{C["base"]}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in U)+'</urlset>\n')
 open(O+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {C["base"]}sitemap.xml\n')
-json.dump({'name':'Nexas Glass','short_name':'Nexas','start_url':'./','display':'browser','background_color':'#0C1A17','theme_color':'#0C1A17','icons':[{'src':f'assets/icon-{s}.png','sizes':f'{s}x{s}','type':'image/png'} for s in(180,512)]},open(O+'/site.webmanifest','w'))
+json.dump({'name':'Nexas Glass','short_name':'Nexas','start_url':'./','display':'browser','background_color':'#0D0A08','theme_color':'#0D0A08','icons':[{'src':f'assets/icon-{s}.png','sizes':f'{s}x{s}','type':'image/png'} for s in(180,512)]},open(O+'/site.webmanifest','w'))
 long=[(p['s'],len(p['t']),len(p['m'])) for p in P if len(p['t'])>62 or len(p['m'])>160]
 print(len(U)+1,'pages built.','WhatsApp number set.' if C['whatsapp'] else 'WhatsApp number still empty.',long)

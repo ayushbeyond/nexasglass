@@ -1,7 +1,7 @@
 """Makes the responsive AVIF/WebP files in assets/img from the masters in src/img."""
 import glob,os,json
 from PIL import Image,ImageEnhance
-CALM={'curtainwall':.55,'hero-facade':.5,'trade':.6,'windows':.9,'install':.8}  # quieter skies, so stock photos sit with the palette
+CALM={}  # optional colour strength per photo, e.g. {'trade':.7}
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out={}
 import sys
 if sys.argv[1:]:out=json.load(open(R+'/src/images.json'))

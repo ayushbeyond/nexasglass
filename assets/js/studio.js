@@ -89,10 +89,10 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B=NX.bricks,url
   $('#wPic').onclick=async()=>{
     const t=tot();if(!t.n)return NX.toast('Paint at least one brick first');
     await document.fonts.load('60px Forum').catch(()=>{});
-    const P=70,cw=(1200-P*2)/C,ch=cw*2,H=Math.round(ch*R+P*2+190),v=document.createElement('canvas');v.width=1200;v.height=H;const x=v.getContext('2d');x.fillStyle='#0C1A17';x.fillRect(0,0,1200,H);
+    const P=70,cw=(1200-P*2)/C,ch=cw*2,H=Math.round(ch*R+P*2+190),v=document.createElement('canvas');v.width=1200;v.height=H;const x=v.getContext('2d');x.fillStyle='#0D0A08';x.fillRect(0,0,1200,H);
     const im={};await Promise.all(t.o.map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{im[k]=i;r()};i.src=url(S[k])})));
-    c.forEach((k,i)=>{const X=P+i%C*cw,Y=P+Math.floor(i/C)*ch;x.fillStyle='#1C332E';x.fillRect(X+1.5,Y+1.5,cw-3,ch-3);const m=im[k];if(!m||!m.naturalWidth)return;const w=cw*1.1,h=ch*1.06;x.save();x.beginPath();x.rect(X+1.5,Y+1.5,cw-3,ch-3);x.clip();x.drawImage(m,X+(cw-w)/2,Y+(ch-h)/2,w,h);x.restore()});
-    x.fillStyle='#F2F6F4';x.font='58px Forum';x.fillText('My glass wall',P,H-128);x.font='28px Jost';x.fillStyle='#A5B8B1';x.fillText(`${C} × ${R} bricks, about ${t.w.toFixed(2)} × ${t.h.toFixed(2)} m, ${Math.round(t.k)} kg`,P,H-78);x.textAlign='right';x.fillText('Nexas Glass',1200-P,H-78);
+    c.forEach((k,i)=>{const X=P+i%C*cw,Y=P+Math.floor(i/C)*ch;x.fillStyle='#241C15';x.fillRect(X+1.5,Y+1.5,cw-3,ch-3);const m=im[k];if(!m||!m.naturalWidth)return;const w=cw*1.1,h=ch*1.06;x.save();x.beginPath();x.rect(X+1.5,Y+1.5,cw-3,ch-3);x.clip();x.drawImage(m,X+(cw-w)/2,Y+(ch-h)/2,w,h);x.restore()});
+    x.fillStyle='#F2EADF';x.font='58px Forum';x.fillText('My glass wall',P,H-128);x.font='28px Jost';x.fillStyle='#ACA092';x.fillText(`${C} × ${R} bricks, about ${t.w.toFixed(2)} × ${t.h.toFixed(2)} m, ${Math.round(t.k)} kg`,P,H-78);x.textAlign='right';x.fillText('Nexas Glass',1200-P,H-78);
     const bl=await new Promise(r=>v.toBlob(r,'image/png')),fl=new File([bl],'my-nexas-wall.png',{type:'image/png'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:'My Nexas glass wall'})}catch(e){}return}
     const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fl.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);NX.toast('Wall saved as a picture')};
