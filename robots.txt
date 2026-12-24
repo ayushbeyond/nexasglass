@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /src/
 
-Sitemap: https://ayushbeyond.github.io/nexasglass/sitemap.xml
+Sitemap: https://nexasglass.com/sitemap.xml
