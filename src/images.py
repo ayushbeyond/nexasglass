@@ -15,5 +15,5 @@ for f in sorted(glob.glob(R+'/src/img/*.webp')):
 def og(n,o,cy):
     im=Image.open(f'{R}/src/img/{n}.webp').convert('RGB');im=ImageEnhance.Color(im).enhance(CALM.get(n,1));W,H=im.size;h=round(W*630/1200);t=int((H-h)*cy)
     im.crop((0,t,W,t+h)).resize((1200,630),Image.LANCZOS).save(f'{R}/assets/img/{o}.jpg',quality=82,progressive=True)
-og('hero','og-studio',.4);og('curtainwall','og-corporate',.5)
+og('lux-room','og-luxury',.4);og('room-day','og-windows',.4);og('villa-day','og-profile',.45);og('hero','og-studio',.4);og('curtainwall','og-corporate',.5)
 json.dump(out,open(R+'/src/images.json','w'))

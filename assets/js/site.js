@@ -33,10 +33,10 @@ NX.setNote=setNote;NX.toast=toast;NX.goTo=goTo;
 function draw(){
   const n=B.products.length+B.bricks.length+B.notes.length;
   $$('.cnt').forEach(c=>{c.textContent=n||'';c.hidden=!n});
-  $$('[data-add]').forEach(b=>{const on=B.products.includes(b.dataset.add);b.setAttribute('aria-pressed',on);if(b.classList.contains('add')||b.classList.contains('b'))b.textContent=on?'Added to enquiry':'Add to enquiry'});
+  $$('[data-add]').forEach(b=>{const on=B.products.includes(b.dataset.add);b.setAttribute('aria-pressed',on);if(b.closest('#sl'))return;if(b.classList.contains('add')||b.classList.contains('b'))b.textContent=on?'Added to enquiry':'Add to enquiry'});
   $$('[data-brick]').forEach(b=>{const on=B.bricks.includes(b.dataset.brick);b.setAttribute('aria-pressed',on);b.textContent=on?'Shortlisted':'Shortlist'});
   const u=$('#sl');if(!u)return;
-  u.innerHTML=B.bricks.map(i=>`<li><img src="${NX.R}assets/bricks/${i}.webp" alt="" width="28" height="42"><span>${NX.bricks[i][0]}<small>${NX.bricks[i][1]}</small></span><button type="button" data-rb="${i}">Remove</button></li>`).join('')+B.notes.map(o=>`<li><span>${o.kind}<small>${o.sum}</small></span><button type="button" data-rn="${o.kind}">Remove</button></li>`).join('');
+  u.innerHTML=B.bricks.map(i=>`<li><img src="${NX.R}assets/bricks/${i}.webp" alt="" width="28" height="42"><span>${NX.bricks[i][0]}<small>${NX.bricks[i][1]}</small></span><button type="button" data-rb="${i}">Remove</button></li>`).join('')+B.products.filter(p=>!$$('.ch [data-add]').some(c=>c.dataset.add===p)).map(p=>`<li><span>${p}</span><button type="button" data-add="${p}">Remove</button></li>`).join('')+B.notes.map(o=>`<li><span>${o.kind}<small>${o.sum}</small></span><button type="button" data-rn="${o.kind}">Remove</button></li>`).join('');
   $('#slw').hidden=!u.children.length;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-brick],[data-rb],[data-rn],[data-role-go]');if(!t)return;const d=t.dataset;

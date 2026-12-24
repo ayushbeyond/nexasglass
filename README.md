@@ -15,3 +15,9 @@ Static site: the main site (`/`, dark, for interiors), Corporate (`/corporate/`,
 Do not edit the generated `.html` files by hand; the next build replaces them.
 
 Fonts: Forum, Jost and Hanken Grotesk (SIL Open Font License). Smooth scroll: Lenis (MIT).
+
+## Brochures
+
+`/seamless-luxury/` (dark), `/corporate/profile/` and `/corporate/windows/` (blue). Copy and layout are in `src/brochures.py`.
+They are hidden from Google until the claims are confirmed. Set `"brochures_live": true` in `src/config.json` and rebuild to list them.
+The window and door pictures are 3D renders. The Blender scripts are in `src/render/` (`pip install bpy`).
